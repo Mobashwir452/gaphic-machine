@@ -1,0 +1,18 @@
+name = "gaphic-machine-backend"
+main = "src/worker.js"
+compatibility_date = "2024-05-04"
+account_id = "d30d059c6cece43c6807dc4d0176cc21"
+
+# Bindings
+[[d1_databases]]
+binding = "DB" # Available in your Worker as env.DB
+database_name = "gaphic-engine-db"
+database_id = "50dcf748-4585-4179-87a4-12e17437a644"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "gaphic-images"
+
+[vars]
+# Add non-secret variables here
+ENVIRONMENT = "production"
