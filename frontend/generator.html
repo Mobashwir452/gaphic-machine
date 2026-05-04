@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Workspace | Gaphic Machine</title>
+    <link rel="stylesheet" href="./assets/css/main.css">
+    <link rel="stylesheet" href="./assets/css/editor.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <nav class="navbar glass-card">
+        <h1 class="logo-text" style="font-size: 1.5rem;">Gaphic<span class="highlight">Machine</span></h1>
+        <div class="user-profile">
+            <span id="user-name">Loading...</span>
+            <button id="logout-btn" class="btn primary-btn" style="padding: 0.5rem 1rem;">Logout</button>
+        </div>
+    </nav>
+
+    <div class="workspace-container">
+        <!-- Left Panel: Code Input -->
+        <div class="panel glass-card code-panel">
+            <div class="panel-header">
+                <h3>Input Code (HTML/CSS)</h3>
+                <button id="generate-btn" class="btn primary-btn">Generate Figma Data</button>
+            </div>
+            <div id="monaco-editor" class="editor-container"></div>
+        </div>
+
+        <!-- Right Panel: AI Output -->
+        <div class="panel glass-card output-panel">
+            <div class="panel-header">
+                <h3>Output Guideline & JSON</h3>
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="guideline">Guideline</button>
+                    <button class="tab-btn" data-tab="json">Plugin JSON</button>
+                </div>
+            </div>
+            
+            <div class="tab-content active" id="tab-guideline">
+                <div class="placeholder">
+                    <p>Generated step-by-step guideline will appear here...</p>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-json" style="display: none;">
+                <div class="placeholder">
+                    <p>Generated JSON payload for the Figma plugin will appear here...</p>
+                </div>
+                <button id="copy-json-btn" class="btn primary-btn" style="display: none; margin-top: 1rem;">Copy JSON</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Require.js for Monaco Editor -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js"></script>
+    <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>

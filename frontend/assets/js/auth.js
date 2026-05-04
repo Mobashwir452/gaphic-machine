@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
@@ -44,9 +44,31 @@ export const checkAuthState = (callback) => {
     onAuthStateChanged(auth, async (user) => {
         if (user) {
             const idToken = await user.getIdToken();
+            
+            // Sync user with backend
+            try {
+                fetch("https://gaphic-machine-backend.my-secret-proxy.workers.dev/api/users/sync", {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name: user.displayName, email: user.email })
+                }).catch(e => console.error(e));
+            } catch(e) {}
+
             callback({ user, idToken });
         } else {
             callback(null);
         }
     });
+};
+
+export const loginWithEmail = async (email, password) => {
+    try {
+        const result = await signInWithEmailAndPassword(auth, email, password);
+        const user = result.user;
+        const idToken = await user.getIdToken();
+        return { user, idToken };
+    } catch (error) {
+        console.error("Email Login Failed", error);
+        throw error;
+    }
 };
